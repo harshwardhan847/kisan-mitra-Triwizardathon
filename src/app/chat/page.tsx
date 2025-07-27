@@ -218,7 +218,7 @@ const LiveAudio: React.FC = () => {
 
       {/* Professional Loading Overlay */}
       <AnimatePresence>
-        {loading.active && (
+        {loading.active && loading.toolName !== "diagnose_crop_disease" && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

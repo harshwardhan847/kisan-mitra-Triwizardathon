@@ -270,24 +270,25 @@ export async function handleGeminiToolCalls({
               resolve();
             });
           });
-          continue;
-        } else if (fc.args && typeof fc.args.image === "string") {
-          if (!fc.args.image) {
-            toolResults.push({ error: "No image provided." });
-            continue;
-          }
-          toolResult = await diagnoseCropDisease(
-            fc.args.image,
-            currentLanguage,
-            previousChats
-          );
         } else {
-          toolResult = {
-            error:
-              "Missing or invalid arguments for diagnose_crop_disease. Must provide image.",
-          };
+          if (fc.args && typeof fc.args.image === "string") {
+            if (!fc.args.image) {
+              toolResults.push({ error: "No image provided." });
+              continue;
+            }
+            toolResult = await diagnoseCropDisease(
+              fc.args.image,
+              currentLanguage,
+              previousChats
+            );
+          } else {
+            toolResult = {
+              error:
+                "Missing or invalid arguments for diagnose_crop_disease. Must provide image.",
+            };
+          }
         }
-        break;
+        continue;
       default:
         toolResult = { error: `Unknown tool: ${fc.name}` };
     }
